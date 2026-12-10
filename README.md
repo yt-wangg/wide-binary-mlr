@@ -83,8 +83,8 @@ The quantiles are statistical, from the posterior of the adopted fit (Gaia DR4 p
 inflated by 1.10, or 1.22 for pairs closer than 4 arcsec; eccentricity index $\alpha_e=1.233$; an
 outlier component for pairs with a hidden close companion, whose shape and fraction for each pair follow a forward model
 of such companions; selection $3\sigma_u<u<U_j$ including the bound-orbit limit of the catalogue). Further systematic
-effects (see the paper): fitting only the pairs with $u/\sigma_u>10$ raises the masses by up to 5 % at $M_G\le8$; the
-eccentricity distribution changes the masses by up to 2 %. At $M_G>10.5$ the published masses of individual stars
+effects (see the paper): the eccentricity distribution changes the masses by up to 2 %, and the masses depend on the
+model of hidden companions and on the selection correction. At $M_G>10.5$ the published masses of individual stars
 lie 13–15 % below this relation, for reasons not yet understood.
 
 The relation describes single main-sequence stars. It does not apply to unresolved binaries, pre-main-sequence
