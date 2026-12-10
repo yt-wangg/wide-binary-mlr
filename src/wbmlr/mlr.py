@@ -1,7 +1,7 @@
 """Dynamical mass--luminosity relation of single main-sequence stars from Gaia wide binaries.
 
 The relation is a monotone tensor-product cubic B-spline surface ``log10(M/Msun) = g(M_G, Z)`` with 8 x 4
-coefficients, fitted to the relative motion of 10,559 wide binaries (Wang et al., in prep.).  ``Z`` is the
+coefficients, fitted to the relative motion of 37,746 wide binaries (Wang et al., in prep.).  ``Z`` is the
 metallicity on the PARSEC [M/H] scale with the zero point anchored to the Sun.
 The posterior is stored as 4000 coefficient draws, so uncertainties can be propagated and are correlated
 between magnitudes and metallicities.
@@ -46,8 +46,13 @@ class MLR:
         self._level = float(c["level"])
         e = np.load(DATA / "cmd_empirical.npz")
         # mean and scatter of the calibrated metallicity of the sample stars on the colour--magnitude diagram
-        self._cmd_z = RegularGridInterpolator((e["mg"], e["color"]), e["z_mean"], bounds_error=False, fill_value=np.nan)
-        self._cmd_zstd = RegularGridInterpolator((e["mg"], e["color"]), e["z_std"], bounds_error=False, fill_value=np.nan)
+        # Unsupported nodes (NaN) get zero weight and the interpolation is renormalised over the supported neighbours,
+        # so a supported node returns its tabulated value even next to an unsupported one (as p_z in mass_from_cmd).
+        ok = np.isfinite(e["z_mean"])
+        interp = lambda v: RegularGridInterpolator((e["mg"], e["color"]), v, bounds_error=False, fill_value=0.0)  # noqa: E731
+        self._cmd_w = interp(ok.astype(float))
+        self._cmd_z = interp(np.where(ok, e["z_mean"], 0.0))
+        self._cmd_zstd = interp(np.where(ok, e["z_std"], 0.0))
         # distribution of Z over the nodes ``z_nodes`` of the sample stars at each colour-magnitude position
         self._cmd_pz = RegularGridInterpolator((e["mg"], e["color"]), e["p_z"], bounds_error=False, fill_value=np.nan)
         self._z_nodes = e["z_nodes"]
@@ -99,8 +104,10 @@ class MLR:
         """
         mg, c = np.broadcast_arrays(np.asarray(mg, dtype=float), np.asarray(bp_rp, dtype=float))
         pts = np.stack([mg, c], axis=-1)
-        z = self._cmd_z(pts)
-        return (z, self._cmd_zstd(pts)) if return_std else z
+        w = self._cmd_w(pts)
+        w = np.where(w > 1e-12, w, np.nan)
+        z = self._cmd_z(pts) / w
+        return (z, self._cmd_zstd(pts) / w) if return_std else z
 
     def mass_from_cmd(self, mg, bp_rp, marginalize=True, n=1000, seed=0):
         """Mass quantiles (16, 50, 84 per cent) of a star at a position of the colour--magnitude diagram.

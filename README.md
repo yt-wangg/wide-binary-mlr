@@ -1,20 +1,21 @@
 # wbmlr: a dynamical mass–luminosity relation from Gaia wide binaries
 
 Mass of a single main-sequence star as a function of its Gaia absolute magnitude $M_G$ and metallicity $Z$,
-calibrated dynamically with 10,559 wide binaries (Wang, Rix, Li & Ting, in prep.). The mass scale comes from the
-relative motion of the two stars, not from stellar evolution models.
+calibrated dynamically with 37,746 wide binaries with Gaia DR4 proper motions (Wang, Rix, Ting, Li & Liu, in prep.).
+The mass scale comes from the relative motion of the two stars, not from stellar evolution models.
 
 - Domain: $3.5 \le M_G \le 13.5$ mag, $-1.0 \le Z \le 0.6$ dex (NaN outside).
-- Data region: $3.7 \lesssim M_G \lesssim 11.8$, $-0.5 \lesssim Z \lesssim 0.4$. Outside it the relation is set by
+- Data region: $3.6 \lesssim M_G \lesssim 12.1$, $-0.5 \lesssim Z \lesssim 0.4$. Outside it the relation is set by
   monotonicity and priors, not by the data; `in_data_region` flags it.
-- Statistical uncertainty where the data are: 1.9–4.7 % in mass (median 2.5 %).
+- Statistical uncertainty where the data are: 1.0–3.2 % in mass (median 1.4 %).
 
 ![MLR in four bins of calibrated metallicity](docs/mlr_feh_bins.png)
 
 *The relation in four bins of the calibrated metallicity $Z$ (from the paper). Upper panels: mass against $M_G$;
-lower panels: difference from PARSEC at the same $Z$. Solid line and bands: this work (68 and 95 % credible
-intervals); dashed line: PARSEC. Symbols are independent literature masses (Mann et al. 2019, Serenelli et al. 2017,
-Xiong et al. 2023, Chevalier et al. 2023), shown on their own metallicity scales.*
+lower panels: difference from PARSEC at the same $Z$. Solid line and dark band: this work at the bin centre (68 %
+credible interval); light band: this work between the bin edges; dashed line: PARSEC. Symbols are independent
+literature masses (Mann et al. 2019, Serenelli et al. 2017, Xiong et al. 2023, Chevalier et al. 2023), shown on their
+own metallicity scales.*
 
 ## Install and use
 
@@ -78,13 +79,13 @@ the halo, a metallicity from spectroscopy is preferable. The mass depends on $Z$
 
 ## What the uncertainties contain
 
-The quantiles are statistical, from the posterior of the adopted fit (eccentricity index $\alpha_e=1.233$; an
+The quantiles are statistical, from the posterior of the adopted fit (Gaia DR4 proper motions with uncertainties
+inflated by 1.10, or 1.22 for pairs closer than 4 arcsec; eccentricity index $\alpha_e=1.233$; an
 outlier component for pairs with a hidden close companion, whose shape and fraction for each pair follow a forward model
 of such companions; selection $3\sigma_u<u<U_j$ including the bound-orbit limit of the catalogue). Further systematic
-effects (see the paper): fitting only the pairs with $u/\sigma_u>10$ raises the masses by up to 5 % at $M_G\le8$ and
-makes the metallicity dependence steeper by up to 0.03 in $\Delta\log_{10}M/\Delta Z$; the eccentricity distribution
-changes the masses by up to 2 %. At $M_G>10.5$ the individual dynamical masses in the literature lie about 17 % below
-this relation.
+effects (see the paper): fitting only the pairs with $u/\sigma_u>10$ raises the masses by up to 5 % at $M_G\le8$; the
+eccentricity distribution changes the masses by up to 2 %. At $M_G>10.5$ the published masses of individual stars
+lie 13–15 % below this relation, for reasons not yet understood.
 
 The relation describes single main-sequence stars. It does not apply to unresolved binaries, pre-main-sequence
 stars or evolved stars.
@@ -97,7 +98,7 @@ pip install ".[test]" && pytest
 
 ## Citation
 
-Wang, Rix, Li & Ting (in prep.), *Dynamical calibration of a metallicity-dependent stellar mass–luminosity relation
-from Gaia wide binaries*. 
+Wang, Rix, Ting, Li & Liu (in prep.), *Dynamical calibration of a metallicity-dependent stellar mass–luminosity
+relation from Gaia DR4 wide binaries*. 
 The files in `src/wbmlr/data` were produced from the analysis repository by `scripts/export_public_mlr.py`
 (https://github.com/yt-wangg/Dynamical-masses).
